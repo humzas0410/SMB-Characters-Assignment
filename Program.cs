@@ -83,7 +83,23 @@ else
                 {
                     // generate id - use max value in Ids + 1
                     UInt64 Id = Ids.Max() + 1;
-                    Console.WriteLine($"{Id}, {Name}");
+                    // input character description
+                    Console.WriteLine("Enter description:");
+                    string? Description = Console.ReadLine();
+                    // input character species
+                    Console.WriteLine("Enter species:");
+                    string? SpeciesInput = Console.ReadLine();
+                    // input character first appearance
+                    Console.WriteLine("Enter first appearance:");
+                    string? FirstAppearanceInput = Console.ReadLine();
+                    // input character year created
+                    Console.WriteLine("Enter year created:");
+                    string? YearCreatedInput = Console.ReadLine();
+                    UInt64 YearCreatedValue;
+                    if (!UInt64.TryParse(YearCreatedInput, out YearCreatedValue))
+                    {
+                        YearCreatedValue = 0;
+                    }
                 }
             } else {
                 logger.Error("You must enter a name");
