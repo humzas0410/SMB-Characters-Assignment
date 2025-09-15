@@ -100,6 +100,19 @@ else
                     {
                         YearCreatedValue = 0;
                     }
+                    // create file from data
+                    StreamWriter sw = new(file, true);
+                    sw.WriteLine($"{Id},{Name},{Description},{SpeciesInput},{FirstAppearanceInput},{YearCreatedValue}");
+                    sw.Close();
+                    // add new character details to Lists
+                    Ids.Add(Id);
+                    Names.Add(Name);
+                    Descriptions.Add(Description);
+                    Species.Add(SpeciesInput);
+                    FirstAppearance.Add(FirstAppearanceInput);
+                    YearCreated.Add(YearCreatedValue);
+                    // log transaction
+                    logger.Info($"Character id {Id} added");
                 }
             } else {
                 logger.Error("You must enter a name");
