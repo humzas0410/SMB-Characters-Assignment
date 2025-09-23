@@ -52,7 +52,6 @@ else
     {
         logger.Error(ex.Message);
     }
-    /*
     string? choice;
     do
     {
@@ -68,28 +67,29 @@ else
         if (choice == "1")
         {
             // Add Character
+            Character character = new();
             Console.WriteLine("Enter new character name: ");
-            string? Name = Console.ReadLine();
-            if (!string.IsNullOrEmpty(Name)){
+            character.Name = Console.ReadLine() ?? string.Empty;
+            if (!string.IsNullOrEmpty(character.Name)){
                 // check for duplicate name
-                List<string> LowerCaseNames = Names.ConvertAll(n => n.ToLower());
-                if (LowerCaseNames.Contains(Name.ToLower()))
+                List<string> LowerCaseNames = characters.ConvertAll(character => character.Name.ToLower());
+                if (LowerCaseNames.Contains(character.Name.ToLower()))
                 {
-                    logger.Info($"Duplicate name {Name}");
+                    logger.Info($"Duplicate name {character.Name}");
                 }
                 else
                 {
                     // generate id - use max value in Ids + 1
-                    UInt64 Id = Ids.Max() + 1;
+                    character.Id = characters.Max(character => character.Id) + 1;
                     // input character description
                     Console.WriteLine("Enter description:");
-                    string? Description = Console.ReadLine();
+                    character.Description = Console.ReadLine() ?? string.Empty;
                     // input character species
                     Console.WriteLine("Enter species:");
-                    string? SpeciesInput = Console.ReadLine();
+                    character.Species = Console.ReadLine() ?? string.Empty;
                     // input character first appearance
                     Console.WriteLine("Enter first appearance:");
-                    string? FirstAppearanceInput = Console.ReadLine();
+                    character.FirstAppearance = Console.ReadLine() ?? string.Empty;
                     // input character year created
                     Console.WriteLine("Enter year created:");
                     string? YearCreatedInput = Console.ReadLine();
@@ -100,17 +100,12 @@ else
                     }
                     // create file from data
                     StreamWriter sw = new(file, true);
-                    sw.WriteLine($"{Id},{Name},{Description},{SpeciesInput},{FirstAppearanceInput},{YearCreatedValue}");
+                    sw.WriteLine($"{character.Id},{character.Name},{character.Description},{character.Species},{character.FirstAppearance},{YearCreatedValue}");
                     sw.Close();
                     // add new character details to Lists
-                    Ids.Add(Id);
-                    Names.Add(Name);
-                    Descriptions.Add(Description);
-                    Species.Add(SpeciesInput);
-                    FirstAppearance.Add(FirstAppearanceInput);
-                    YearCreated.Add(YearCreatedValue);
+                    characters.Add(character);
                     // log transaction
-                    logger.Info($"Character id {Id} added");
+                    logger.Info($"Character id {character.Id} added");
                 }
             } else {
                 logger.Error("You must enter a name");
@@ -120,6 +115,7 @@ else
         {
             // Display All Characters
             // loop thru Lists
+            /*
             for (int i = 0; i < Ids.Count; i++)
             {
                 // display character details
@@ -131,6 +127,7 @@ else
                 Console.WriteLine($"Year Created: {YearCreated[i]}");
                 Console.WriteLine();
             }
+            */
         }
     } while (choice == "1" || choice == "2");
     */
